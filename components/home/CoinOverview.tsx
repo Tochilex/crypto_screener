@@ -9,7 +9,7 @@ const CoinOverview = async () => {
   try {
     // Fetch coin details and OHLC data in parallel
     const [coin, coinOHLCData] = await Promise.all([
-      await fetcher<CoinDetailsData>(
+       fetcher<CoinDetailsData>(
         "/coins/bitcoin",
         undefined,
         86400
