@@ -14,7 +14,7 @@ const TrendingCoins = async () => {
     trendingCoins = await fetcher<{ coins: TrendingCoin[] }>(
       "/search/trending",
       undefined,
-      3600
+      86400
     );
   } catch (error) {
     console.error("Error fetching trending coins:", error);
