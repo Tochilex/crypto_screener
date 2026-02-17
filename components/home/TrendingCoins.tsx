@@ -1,11 +1,12 @@
 import { fetcher } from "@/lib/coingecko.actions";
-import { cn } from "@/lib/utils";
+import { cn, formatPercentage } from "@/lib/utils";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import DataTable from "../DataTable";
 import { TrendingCoinsFallback } from "./fallback";
+import { format } from "path";
 
 const TrendingCoins = async () => {
   let trendingCoins;
@@ -38,7 +39,7 @@ const TrendingCoins = async () => {
     },
     {
       header: "24h change",
-      cellClassName: "name-cell",
+      cellClassName: "change-cell",
       cell: (coin) => {
         const item = coin.item;
         const isTrendingUp = item.data.price_change_percentage_24h.usd > 0;
@@ -50,7 +51,8 @@ const TrendingCoins = async () => {
               isTrendingUp ? "text-green-500" : "text-red-500"
             )}
           >
-            <p>
+            <p className="flex items-center">
+              {formatPercentage(item.data.price_change_percentage_24h.usd)}
               {isTrendingUp ? (
                 <TrendingUp width={16} height={16} />
               ) : (
