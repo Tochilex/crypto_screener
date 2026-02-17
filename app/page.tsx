@@ -1,5 +1,7 @@
 import DataTable from '@/components/DataTable'
+import Categories from '@/components/home/Categories';
 import CoinOverview from '@/components/home/CoinOverview';
+import { CategoriesFallback, CoinOverviewFallback, TrendingCoinsFallback } from '@/components/home/fallback';
 import TrendingCoins from '@/components/home/TrendingCoins';
 import { Suspense } from 'react';
 
@@ -13,20 +15,20 @@ const page = async () => {
   return (
     <main className='main-container'>
       <section className='home-grid'>
-        <Suspense fallback={<div>Loading Overview...</div>}>
+        <Suspense fallback={<CoinOverviewFallback />}>
           <CoinOverview />
         </Suspense>
         
-        <Suspense fallback={<div>Loading Trending...</div>}>
+        <Suspense fallback={<TrendingCoinsFallback />}>
           <TrendingCoins />
         </Suspense>
 
-        <p>Trending Coins</p>
-        <DataTable data={[]} columns={ [{ header: 'Name'}, { header: 'Price'}] } />
       </section>
 
       <section className='mt-7 w-full space-y-4'>
-        <p>Categories</p>
+        <Suspense fallback={<CategoriesFallback />}>
+          <Categories />
+        </Suspense>
       </section>
     </main>
   )

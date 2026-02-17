@@ -24,6 +24,9 @@ export async function fetcher<T>(
 
     const response = await fetch(url, {
         method: 'GET',
+        headers: API_KEY ? {
+            "x-cg-pro-api-key": API_KEY,
+        } : {},
         next: { revalidate }
     });
 
@@ -31,7 +34,8 @@ export async function fetcher<T>(
         const errorBody: CoinGeckoErrorBody = await response.json()
            .catch(() => ({}));
 
-        throw new Error(`API Error: ${response.status}:${errorBody.error || response.statusText}`);
+        const errorMessage = typeof errorBody.error === 'string' ? errorBody.error : JSON.stringify(errorBody);
+        throw new Error(`API Error: ${response.status}:${errorMessage || response.statusText}`);
     }
 
     return response.json();
